@@ -1,0 +1,399 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinkronisasi Nilai — Seni Musik Kelas IX</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#04141a;--pn:#08222b;--pn2:#0b2c37;--ln:#12414f;--tx:#e8fbff;--mu:#8fb8c4;--ak:#06b6d4;--sk:1;
+--ok:#34d399;--wa:#fbbf24;--er:#fb7185;--vi:#a78bfa}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif;font-size:calc(14px*var(--sk))}
+.wrap{max-width:1560px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+background:linear-gradient(120deg,var(--pn),var(--pn2));border:1px solid var(--ln);border-radius:14px;padding:14px 18px}
+h1{font-size:1.32em;letter-spacing:.3px}.sub{color:var(--mu);font-size:.82em;margin-top:3px}
+.badge{display:inline-block;background:var(--ak);color:#04141a;font-weight:800;border-radius:6px;padding:2px 8px;font-size:.72em;letter-spacing:.6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--pn2);color:var(--tx);
+border-radius:9px;padding:7px 13px;transition:.15s}
+button:hover{border-color:var(--ak);transform:translateY(-1px)}
+button.pri{background:var(--ak);color:#04141a;font-weight:800;border-color:var(--ak)}
+button.dgr{border-color:#5c2130;color:#ffc9d4}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:14px 0}
+.tile{background:var(--pn);border:1px solid var(--ln);border-left:3px solid var(--ak);border-radius:11px;padding:11px 13px}
+.tile b{display:block;font-size:1.7em;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile span{color:var(--mu);font-size:.76em;text-transform:uppercase;letter-spacing:.7px}
+.bars{background:var(--pn);border:1px solid var(--ln);border-radius:11px;padding:12px 14px;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:112px 1fr 96px;gap:10px;align-items:center;margin:6px 0;font-size:.85em}
+.track{height:9px;background:#0a2a34;border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .4s}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr) 300px;gap:12px;align-items:start}
+@media(max-width:1200px){.grid{grid-template-columns:1fr}}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.hd{padding:10px 13px;border-bottom:1px solid var(--ln);font-weight:700;font-size:.86em;
+display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--pn2)}
+.bd{padding:12px 13px}
+input,select{font:inherit;background:#061c24;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:6px 9px;width:100%}
+input[type=range]{padding:0;height:22px;accent-color:var(--ak)}
+input[type=color]{padding:2px;height:32px}
+input[type=checkbox]{width:auto;accent-color:var(--ak)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}
+.filters input{grid-column:1/-1}
+.list{max-height:620px;overflow:auto}
+.item{display:grid;grid-template-columns:20px 1fr auto;gap:9px;padding:9px 12px;border-bottom:1px solid #0d323d;cursor:pointer}
+.item:hover{background:#0b2c37}.item.on{background:#0e3543;box-shadow:inset 3px 0 0 var(--ak)}
+.nm{font-weight:600;font-size:.88em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt{color:var(--mu);font-size:.74em;margin-top:2px}
+.na{text-align:right;font-variant-numeric:tabular-nums;font-size:.82em;white-space:nowrap}
+.dl{font-weight:800;font-size:.78em}
+.up{color:var(--ok)}.dn{color:var(--er)}.fl{color:var(--mu)}
+.tag{display:inline-block;border:1px solid var(--ln);border-radius:5px;padding:0 5px;font-size:.68em;color:var(--mu);margin-right:4px}
+.tag.b{border-color:var(--ok);color:var(--ok)}.tag.s{border-color:var(--mu)}
+.tabs{display:flex;gap:5px;padding:9px 12px;border-bottom:1px solid var(--ln);background:var(--pn2)}
+.tabs button{padding:5px 11px;font-size:.82em;border-radius:7px}
+.tabs button.on{background:var(--ak);color:#04141a;font-weight:700;border-color:var(--ak)}
+.body{padding:14px;min-height:520px;max-height:660px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.84em}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #0d323d}
+th{color:var(--mu);font-size:.78em;text-transform:uppercase;letter-spacing:.5px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sec{margin-bottom:16px}
+.sec h3{font-size:.8em;text-transform:uppercase;letter-spacing:.8px;color:var(--mu);margin-bottom:7px}
+.pill{display:inline-block;background:var(--pn2);border:1px solid var(--ln);border-radius:20px;padding:3px 11px;font-size:.78em;margin:0 5px 5px 0}
+.ctl{margin-bottom:13px}
+.ctl label{display:flex;justify-content:space-between;font-size:.79em;color:var(--mu);margin-bottom:4px}
+.ctl label b{color:var(--tx);font-variant-numeric:tabular-nums}
+.tg{display:flex;align-items:center;gap:8px;font-size:.82em;margin:6px 0;cursor:pointer}
+.sw{display:flex;gap:5px;margin-top:5px}
+.sw i{width:22px;height:22px;border-radius:6px;cursor:pointer;border:2px solid transparent;display:block}
+.sw i.on{border-color:#fff}
+.note{background:#0b2c37;border-left:3px solid var(--wa);border-radius:8px;padding:9px 11px;font-size:.8em;color:#ffe9bd;margin-bottom:11px}
+.big{font-size:2.5em;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.desc{background:#061c24;border:1px solid var(--ln);border-radius:9px;padding:11px;font-size:.86em;line-height:1.65}
+footer{margin-top:14px;padding:11px 15px;background:var(--pn);border:1px solid var(--ln);border-radius:11px;
+color:var(--mu);font-size:.78em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--pn2);
+border:1px solid var(--ak);border-radius:11px;padding:12px 17px;display:flex;gap:13px;align-items:center;
+box-shadow:0 12px 34px #000a;transition:.3s;z-index:99;max-width:92vw}
+#toast.on{transform:translateX(-50%) translateY(0)}
+iframe{width:100%;height:400px;border:1px solid var(--ln);border-radius:9px;background:#000}
+a{color:var(--ak)}
+kbd{background:#061c24;border:1px solid var(--ln);border-radius:4px;padding:1px 5px;font-size:.85em}
+</style></head><body><div class="wrap" id="app"></div><div id="toast"></div>
+<script>
+var R={
+"9A":"AI'YBAL RAFFA PRATAMA|L|85|-|92;;AINIYA FAIDA AZMI|P|100|-|88;;AKBAR NUR AHSANI|L|95|-|84;;AL FATIH JIYAD TARIQ AWALUDIN|L|100|-|100;;ALIF MAULANA IBRAHIM|L|95|-|92;;ALINA ZASKYYA|P|100|-|96;;ALMIRA TSANIA RAMADANIKA|P|100|-|92;;AMMARA RIFQA FAZILA|P|100|-|96;;BUNGA PRADITA|P|100|-|92;;DAYANA ASHAKI PUTRI|P|100|-|100;;DHEERANDRA CAESAR TSAQIF|L|90|-|96;;DIANDRA ADELLIA ARIESTYA|P|100|-|100;;GENDIS PUTRI PRAMESWARI ZAHIRA SUDIROH|P|100|-|92;;HAMMADI RAHMATULLAH|L|100|-|96;;HANNAN AFIQA ALMAHIRA|P|95|-|96;;KAYLA MUTIARA|P|100|-|96;;KEISYA PUTRI SHAFIRA|P|100|-|96;;KHOFIFATUN TSANIYAH PRIHATIN|P|95|-|96;;KIKKY SHAFIRA|P|100|-|88;;MAHEZA SEANOVA|P|100|-|100;;MUHAMAD YAJID SUKRONI|L|90|-|100;;NABILA HASNA|P|100|-|96;;NITA HAMIDAH|P|100|-|100;;NUR NAJMII LAILIYAH|P|85|-|92;;RAJENDRA AS SYAUQIE FADLI|L|100|-|100;;RYUZI AGRA FIRJATULLAH|L|95|-|100;;SELENA ALFATHUNNISA|P|100|-|92;;TAUREAN FADHIL SYAMSUDIN|L|100|-|92;;VICKY ARISKA PUTRI|P|100|-|96;;VIKA AULIA NUR RAHMAN|P|100|-|92;;WINDI NOFIYANTI|P|100|-|100;;ZASKIA KINANTI RISYA|P|100|-|96",
+"9B":"ADELIO BAHY JANITRA|L|100|-|92;;AMELIA AYU ISNAENI|P|20|-|92;;AMIRA NUROH|P|80|-|96;;ASHILAH PHILOTHRA|P|100|-|100;;ATIKAH ISHMAH NUHA|P|95|-|92;;AURELIO AZRIEL AMANULLAH SATIAWAN|L|95|-|92;;BAGAS HIDAYAT DJATI|L|100|-|64;;BALQIS AIDATUR ROHMAN|P|85|-|96;;CANTIKA|P|100|-|96;;DWI CAHYA FITRIYANI|P|90|-|100;;GHALY ATTAYA RIZQULLAH|L|95|95|96;;HAFIZH HAIDAR AHMAD|L|100|-|100;;HELLEN ROMANDA|P|85|-|100;;ICHA NURFITRIAH|P|70|70|100;;KEVIN BENOVA|L|100|-|100;;KHALIFAH ZULAIKHA|P|100|-|96;;KHANAYA TREEVIA PUTRI|P|95|-|96;;LATIFFAH SYARAH NURUL QOLBI|P|85|-|100;;MARWATI|P|85|-|88;;MAULANA RIZKI|L|65|35|96;;MUHAMMAD AFIFUDDIN|L|100|60|96;;MUHAMMAD GAVIN HARIS|L|100|-|100;;MUHAMMAD LU'AY AWAD|L|100|-|100;;NAUFAL ABQORI RAFASYA|L|85|-|88;;NAYAKA ADITYA MUKTI HIDAYAT|L|95|100|96;;RAMADHANI DERMAWAN|L|100|-|92;;REVALINO ABDI RAMADHAN|L|50|40|100;;SERHAN THAQIF KASNUR|L|85|20|84;;TITO APRI YANSAH|L|95|90|96;;VINA PUTRI ANGELICA|P|90|65|92;;ZAHRA ANGGITA DESTALOVA|P|90|-|96;;ZORYA ZOLTAN AZARA|P|-|-|96",
+"9C":"AISYAH DAHANYA NAIRA|P|100|-|88;;AZKA REVI TSANIYA|P|85|-|80;;AZWA NUGRAHA|L|100|-|96;;BAGUS RAMADHANI|L|95|-|64;;CHACHA RAMADHANI APKHINURULLAH|L|95|-|72;;DAWING ZAIDAN SYAKIB|L|100|-|96;;DEVI ANI RAHMADHANI|P|100|-|60;;DINANSYAH ZOLLA ARUEL|L|90|-|96;;DIYANA OLIVIANI|P|40|-|80;;FAZIRAH SEPTIA LUTFITA YANTI|P|-|-|92;;HAFIDZ FATHIR FAHREZI|L|95|-|96;;KHALIPAH|P|100|-|92;;MALIC IBRAHIMOVIC|L|-|-|92;;MIFTAHUL JANNA SASUKI|P|100|-|76;;MUHAMMAD FAUZI UBAIDILLAH|L|-|-|84;;MUHAMMAD FIQIH AL IHSAN|L|75|-|64;;NAZZAR AULIA PUTRI|P|100|-|88;;NOORAH AMALIA|P|70|-|96;;PUTRA DAVA NUR'ABDIANTONO|L|100|-|96;;QUINSHA DESTIA FIRMANSYAH|P|90|-|96;;RAFASYAH ARIFIN HASHIF ZIKRI|L|100|-|96;;RAFFI FATHURRAHMAN|L|45|-|52;;RAJATA ZAKARIA KAFKA AINAN NIZAM|L|-|-|96;;RIDHO PRIYANSYAH|L|95|-|32;;SATRIO PRATAMA|L|-|-|76;;SEPTI DAMAYANTI|P|100|-|92;;SILVIYANA|P|95|-|76;;SYAFIRA ALMEYRA DWICAHYA|P|85|-|76;;SYIFA ZAHRA NABILAH|P|95|-|84;;VANESHA AWALIAH RAMADHANI|P|95|-|92;;WINDI ADELLITA|P|90|-|96;;ZALFAN RIVALDY AQSAN|L|100|-|84",
+"9D":"ANDREW JAMES PUTRA|L|100|-|96;;ANIS FEBIYANTI|P|95|-|100;;ANITA|P|100|-|100;;ARYA UKI LUKMINI|L|100|-|100;;CAROLINE NADIFFA|P|85|-|100;;DARRELL ATHAYA GIBRAN|L|100|-|96;;DIVA BAGASKARA|L|95|-|100;;FAKHRI NIZAAR AMRULLAH|L|100|-|92;;FAZA ASSYAFIQ|L|100|-|96;;FINKAN NIKITA PUTRI|P|100|-|92;;HANINDA MAULIDIYAH|P|100|-|68;;KAYLA QURROTA'AYUNI|P|80|-|72;;LULU ZAKIYAH|P|100|-|84;;MIFTAHUL JANNAH|P|95|-|96;;MUHAMAD GALI FAHREZKY|L|100|-|96;;MUHAMMAD ANDHIKA NURRIZKI|L|100|-|96;;MUHAMMAD FAHAD YAHYA|L|100|-|48;;MUHAMMAD FATIH FIRDAUS|L|100|-|96;;NAGITA MEYLIA AIDINA|P|40|-|96;;NAHRUL HIDAYAT|L|100|-|96;;NAZWA RIHADATUL AISYAH|P|90|-|96;;NOVA AMELLIA PUTERI|P|100|-|100;;SATRIA SAKTI JAYANEGARA|L|95|-|96;;SHAFIA HASNA FADIYAH|P|95|-|100;;SHOFIYATUL ZULFA|P|100|-|100;;SINSYIN|L|100|-|96;;SYIFA AMULIA ADZAN|P|85|-|36;;TIARA PUSPITA|P|100|-|100;;TYAS ALVIRA|P|100|-|96;;UBAYDILLAH|L|95|-|92;;WAHYUDA DWI PRAMANA|L|95|-|88;;ZULFA APRILIA|P|100|-|88",
+"9E":"ADNIN NOUVRIANA KHOLLIFATUNNISYA|L|95|-|96;;ALFI DESTRIAN|L|100|-|100;;ANEIRA TRISHYA DIREJA|P|100|-|96;;ANINDYA MEIRA IVANA|P|90|-|96;;ANISA RAHMAWATI|P|95|-|92;;AURELIA ZAHROTUSITA ALFAJARINI|P|95|-|100;;CHEALSEA QIARA RASTI|P|100|-|96;;DINDA AYUNI SITI SARAH|P|100|-|92;;FAKHIRA IZZATY MEYFATMA|P|100|-|100;;FAUZIYYAH|P|95|-|80;;FIRLANA MOCHAMAD HUSNI|L|95|-|96;;IBNU LILIS NURLIYANTI|P|90|-|96;;KEENAN AKBAR NUGRAHA|L|95|-|100;;KHANSA REVA GHASSANI|P|95|-|100;;LIONY NADINNIDA HENDIAWAN|P|100|-|96;;MIKAYLA DHIA NAGATA|P|100|-|100;;MUHAMMAD HASBY ASHIDIQI AL FATH|L|-|-|100;;NABILA OKTAVIANI ZAHRA|P|85|-|88;;NADIA KAMILA AZZAHRA|P|100|-|88;;NESYA YURIZZAHRA ALWI|P|100|-|88;;NOVAL ABIL HERMAWAN|L|100|-|100;;QAIREN NADIRA|P|100|-|96;;QUEEN RANIA AZ ZAHRA|P|-|-|88;;RADEN RIFKA DEWANTI KUSUMAH|P|85|-|96;;RESTU EKA PUTRA|L|100|-|100;;SHOFIE ANISA ZAHRA|P|95|-|92;;SISKA RAMADHANI|P|100|-|100;;SUSAN OKTAVIANI|P|100|-|96;;SYAHNIZAR ANFASA HARITS|L|-|-|92;;TAQILLAH ALKHALIFI ACHMAD|L|95|-|88;;VEILLYN PUTRI SUGIARTO|P|100|-|92;;WIDHI WIDYANOVA ROSELINE|P|95|-|96",
+"9F":"AKHMAD ZAKARIYAH|L|30|-|96;;ANDIKA WIRATMAJA|L|90|-|84;;AYU KAMALATI RAMADHANI|P|90|-|92;;CANTIKA NUR HAMIDAH|P|100|-|80;;CITRA AULIANI SYAFIRA|P|70|-|60;;CLEONIMA ALESHA ROSNAULI|P|100|-|96;;DAFFA RIZQI MAULANA|L|100|-|100;;DENADA ENZELINA|P|100|-|56;;DEWI ROBIYANTI|P|95|-|76;;FAHMI JANUAR PERKASA|L|25|-|84;;FATIH ARRIZQI|L|100|-|88;;FITRA AGUS MAULANA|L|90|-|96;;HARITS ALFARIZI|L|100|-|84;;ISTI QOMARIYAH|P|100|-|80;;JULIO PUTRA MURINTO|L|70|-|88;;KIRANA AURELIA DEWI|P|100|-|92;;MOCHAMAD HADI WIJAYA|L|-|-|-;;MOHAMMAD FAEYZARIZKI BECK|L|90|-|88;;MOHAMMAD RADHIN ADEAN PUTRA|L|100|-|100;;MUHAMMAD FAIRUZ BAHRI|L|70|-|92;;MUHAMMAD FAJAR SIDIQ|L|85|-|72;;MUHAMMAD RAIHAN THAARIQ|L|95|-|92;;NAYLA ZAHRAH MUFIDAH|P|95|-|88;;NUQI HABIBA TUNNISA|P|100|-|68;;RIA KHAERUNISA|P|75|-|48;;SATRIO PRABU NOTONEGORA|L|100|-|96;;TIFANI OKTOVIA|P|85|-|96;;WIDI SAVA RIYANI|P|75|-|92;;WIKY FIRSA PRATIWI|P|85|-|68;;WIRAYUDHA HADI WIBOWO|L|100|-|96;;YUKI ZIVANKA APRILIYA|P|95|-|64;;ZAHRA AYU WARDANI|P|100|-|84",
+"9G":"ADILA AYU NINDI|P|85|-|96;;AKBAR RAMADHAN|L|100|-|96;;FATHIR RAMADHAN|L|85|-|96;;FITRI ANGELLINA|P|90|-|100;;GILANG AKBAR PRASETIYO|L|-|-|100;;GISELLA EMILY SAVALATYN|P|85|-|92;;INDRA MAULANA|L|80|-|92;;KEIFANI ASYKAN|P|95|-|100;;KESSYA AZZAHRA NUR AMELIA|P|85|-|88;;KHANZA AYUNDA PUTRI PURWANTO|P|95|-|96;;MUHAMAD PATO MAULANA|L|-|-|92;;MUHAMMAD SATRIYO PUTRA RAKA|L|75|-|96;;MUHAMMAD WILDANSYAH FERDINAN|L|65|-|100;;NATASYA MUTIARA BIL'QIS|P|95|-|100;;NAZWA AZ ZAHRA|P|60|-|60;;PRADITYA TRIAN FAHREZQI|L|100|-|100;;RAHAYU PUTRI PARAMITHA|P|90|-|96;;RATU GILBY PAMELA|P|100|-|96;;RIFKI AHZA MAULANA|L|-|-|96;;SATRIA RAJENDRA PRASETYO|L|100|-|100;;SELLA FEBRIYANTI|P|95|-|96;;SEVI YANI|P|100|-|100;;SITI MUJAYANAH|P|90|-|92;;SYAKIRANNI|P|100|-|64;;TASYA INTAN PUTRI YADITA|P|100|-|88;;TAUFIK HAFIZH JANNA|L|95|-|96;;TISTAN YASA SAPUTRA|L|85|-|96;;TORE ADITYA RAMADAN|L|85|-|100;;TRI YANTI ANDANO|L|100|-|96;;VIERLY PUTRI BINTANG PAMUNGKAS|P|80|-|96;;WINDA HAMIDAH|P|85|-|68;;ZIDAN HAFIZ FIRDAUS|L|100|-|96",
+"9H":"ALLYA DWI ALVIANTI|P|90|-|92;;ARIF SETIYAWAN|L|100|-|96;;AZZAHRA VALENCIA ANEDI|P|100|-|100;;BILLY ARVILANA|L|35|-|92;;BILQIES AZAHRA|P|100|-|100;;CITA AMEYLIA|P|100|-|96;;DANESH RADHWA SANJAYA|P|100|-|96;;DAVAZ PRASETYA ABDI PRATAMA|L|-|-|-;;DIDIK PERMANA|L|-|-|92;;FAKHRI GIOVANNI|L|95|-|96;;FAUJIYAH ZALIYANTI|P|100|-|96;;MAHFUDIN HAFID|L|90|-|100;;MARYAM SAFIRA|P|100|-|100;;MUHAMMAD FARHAN|L|-|-|96;;MUHAMMAD KEAN MAULANA|L|75|-|96;;MUHAMMAD ZIDAN APRIYANA|L|30|-|100;;NABILA PUTRI ANGGRAENY|P|100|-|96;;NABILLAH HUSNAA DZAKIYAH|P|100|-|100;;NURUL KHALIFAH|P|100|-|96;;PATIN RESI WIJAYA|L|55|-|40;;PUTRA AMIRUL|L|95|-|96;;QUEENA AZZAHRA WIDYA|P|100|-|100;;RADITYA MAHARDIKA|L|100|-|88;;RESTU ADJIE|L|100|-|100;;RIZKY ANITA DIANA|P|100|-|96;;SINDI REGINA PUTRI DESTIYANI|P|95|-|100;;SITI OKTAVIANI RAHAYU|P|85|-|100;;SYANI YUANDINI|P|100|-|100;;TRIA KABISAT IDHAND|L|70|-|100;;TRIANA|P|90|-|100;;WAHYU RIO FEBRIAN SUNARYO|L|100|-|100;;ZAHWA PRAMEYSTI ADITIA|P|100|-|96",
+"9I":"AISYAH NUR FADILAH|P|100|-|60;;ALFAREL WISNU AJI|L|100|-|-;;ANIS PUTRI WULANDARI|P|100|-|96;;FAIZ RIFANNA|L|90|-|100;;FANI MARSELA|P|95|-|92;;FAZRUL ROCHMATULLOH|L|100|-|80;;FIQIH SAIFUL AMRI HIDAYAH|L|85|-|96;;FRESILIA AINUN|P|100|-|100;;GHIFAR MAULANA ILHAM|L|100|-|92;;HAFIZAH ALFARIZY|P|100|-|96;;HAURA BUNGA NEISYA|P|100|-|100;;JULIAN RAMADHAN|L|100|-|88;;KAYSA RATU AMORA|P|-|-|-;;KEILLEN PRAJUNIAR|P|100|-|100;;MOHAMAD ZAKI RAMADAN|L|100|-|96;;MOHAMMAD WIRAHARJA|L|85|-|92;;MUHAMMAD AFIQ ATHARIZQI|L|100|-|88;;NAOVAL SAKA SYAHPUTRA|L|100|-|96;;NESSYA AZIZATUN NIFA|P|75|-|88;;NUR MADILLA ZAHHARA|P|100|-|84;;PYO HAFIDZH PUTRA TAUFANSYAH|L|95|-|92;;RAFAEL ZAYDAN ALVARO|L|90|-|92;;RAKA SUTA MIHARJA|L|90|-|96;;SHERLINA HIDAYAT|P|100|-|92;;SINTA RAHAYU|P|40|-|76;;SINTIYA APRILIYANI|P|100|-|100;;SRI MULYANTI|P|100|-|96;;SUROYA SALSABILA|P|85|-|88;;SYAFA NADINTA|P|95|-|96;;TOVANI|L|100|-|96;;TSANIA PUTRI ANGELIA|P|95|-|96;;WAHYU HASANDI|L|25|-|96",
+"9J":"ADE CHUROTUN NISA|P|100|-|96;;AIDHA KIRANA KUSUMA WARDHANI|P|100|-|100;;ALIYYA RAHMA NUR AFIFAH|P|100|-|100;;AMANDA|P|100|-|100;;ANIF NAFISAH|L|100|-|100;;AQILA HAELA NISA|P|90|-|96;;ARDHANA SATYA FATHURROHMAN|L|100|-|100;;ASIATIK AFRIK DUSTURIA|P|100|-|100;;ASYIFA AULIA RAMADHANI|P|100|-|100;;DEVIKA SABRINA RAMADHANI|P|-|-|100;;DIKI FARENDRA|L|100|-|96;;DINDA MILANIANI|P|95|-|96;;DIVA NABILA ERTIARA|P|85|-|92;;ELIZA BIAN HAFIZAH|P|95|-|96;;FANY AURA RAHMAH|P|100|-|96;;FARZAN AHZA ALDITIAN|L|100|-|96;;GAYATRI KARENINA JASMINE|P|90|-|100;;IREEN AURA NABILAH|P|90|-|100;;JAHIRAH ZAKIYAH ASHARI|P|100|-|92;;KEANU FADIL HAKIM|L|100|-|100;;KHAIRUR ROFIQ|L|100|-|100;;MAKAIO ANARGHYA RAMADHAN|L|90|-|100;;MISELLA REGINA PUTRI|P|100|-|96;;MOCHAMMAD DAFFA DZAKHWAN|L|100|-|92;;MUHAMMAD ZUHRI BAIHAQI|L|100|-|92;;NADILA AZZAHRA|P|100|-|96;;NADINE DWI ELGA PRAMESWARI|P|100|-|100;;SYIFA NAZWA MUMTAZAH|P|100|-|92;;TSALIST NOOR AZIZZAH|P|100|-|100;;ULI ZAHRANI WUTSQO|P|100|-|100;;VIERDA DYEL RAMADHANI|P|-|-|100;;WIMAHA|L|100|-|100"};
+var S2=[["9E","TAQILLAH ALKHALIFI ACHMAD",90],["9B","SERHAN THAQIF KASNUR",20],["9H","AZZAHRA VALENCIA ANEDI",95],["9E","ANEIRA TRISHYA DIREJA",100],["9E","ADNIN NOUVRIANA KHOLLIFATUNNISYA",95],["9B","MUHAMMAD AFIFUDDIN",60],["9H","ALLYA DWI ALVIANTI",85],["9H","MUHAMMAD ZIDAN APRIYANA",30],["9E","QAIREN NADIRA",100],["9E","CHEALSEA QIARA RASTI",100],["9E","ALFI DESTRIAN",95],["9E","RADEN RIFKA DEWANTI KUSUMAH",100],["9H","RESTU ADJIE",65],["9E","LIONY NADINNIDA HENDIAWAN",100],["9E","VEILLYN PUTRI SUGIARTO",85],["9E","RESTU EKA PUTRA",95],["9B","TITO APRI YANSAH",90],["9E","SISKA RAMADHANI",90],["9E","KEENAN AKBAR NUGRAHA",90],["9E","SYAHNIZAR ANFASA HARITS",75],["9E","FAUZIYYAH",90],["9H","RIZKY ANITA DIANA",55],["9E","NESYA YURIZZAHRA ALWI",95],["9E","ANINDYA MEIRA IVANA",95],["9B","GHALY ATTAYA RIZQULLAH",95],["9E","FAKHIRA IZZATY MEYFATMA",90],["9E","ANISA RAHMAWATI",100],["9E","SUSAN OKTAVIANI",100],["9E","NABILA OKTAVIANI ZAHRA",85],["9E","IBNU LILIS NURLIYANTI",80],["9B","NAYAKA ADITYA MUKTI HIDAYAT",100],["9H","MAHFUDIN HAFID",70],["9B","MAULANA RIZKI",35],["9E","MUHAMMAD HASBY ASHIDIQI AL FATH",70],["9E","FIRLANA MOCHAMAD HUSNI",80],["9E","SHOFIE ANISA ZAHRA",100],["9E","NADIA KAMILA AZZAHRA",85],["9H","SYANI YUANDINI",100],["9B","ICHA NURFITRIAH",70],["9H","NURUL KHALIFAH",85],["9E","DINDA AYUNI SITI SARAH",75],["9B","REVALINO ABDI RAMADHAN",40],["9E","AURELIA ZAHROTUSITA ALFAJARINI",100],["9B","VINA PUTRI ANGELICA",65]];
+var AS=[["9F","RIA KHAERUNISA",90,"2026-09-23","duet","1R4yFgX6ZwW4Z7SkA9SNLLgw1vFiRooD-",""],
+["9F","CLEONIMA ALESHA ROSNAULI",90,"2026-09-24","duet","1R4yFgX6ZwW4Z7SkA9SNLLgw1vFiRooD-",""],
+["9D","TYAS ALVIRA",90,"2026-10-19","duet","1JH5MZuGqg4lIwz-iGbojQIU_ytM0ltsS",""],
+["9D","NOVA AMELLIA PUTERI",90,"2026-10-19","duet","1JH5MZuGqg4lIwz-iGbojQIU_ytM0ltsS",""],
+["9D","MUHAMMAD FATIH FIRDAUS",90,"2026-10-26","duet","1kL8VmXvfywurOE1Fj3e6ckLpS8HPcaBA",""],
+["9D","NAHRUL HIDAYAT",90,"2026-10-26","duet","1kL8VmXvfywurOE1Fj3e6ckLpS8HPcaBA",""],
+["9F","DENADA ENZELINA",97,"2026-11-12","aransemen","1yyTEC_uycBsSYDG8ACd9wSvYD-GpV14C","Denada Enzelina, Nayla Zahra Mufidah, Kirana Aurelia Dewi, Dewi Robiyanti, Harits Alfarizi"],
+["9D","SINSYIN",90,"2026-11-12","duet","1kL8VmXvfywurOE1Fj3e6ckLpS8HPcaBA",""],
+["9E","ANEIRA TRISHYA DIREJA",97,"2026-11-13","aransemen","1_HO9bPeBFOWRu4AQcS-ZrOicq2WH3am0",""],
+["9H","RIZKY ANITA DIANA",90,"2026-11-14","duet","1IT2RLfyKsKyLg18YDqp5rWVWk0RA9o1w",""],
+["9C","ZALFAN RIVALDY AQSAN",90,"2026-11-14","duet","1WN00KLEhKvKN2r5JYM5zyX-39kdQu-5D",""],
+["9I","MUHAMMAD AFIQ ATHARIZQI",90,"2026-11-14","duet","1WN00KLEhKvKN2r5JYM5zyX-39kdQu-5D",""],
+["9H","RADITYA MAHARDIKA",97,"2026-11-14","aransemen","1WN00KLEhKvKN2r5JYM5zyX-39kdQu-5D",""],
+["9E","FAUZIYYAH",97,"2026-11-14","aransemen","1D12NdpHbdzuEumY9LViIBiH71RNSnUKE",""],
+["9J","KEANU FADIL HAKIM",97,"2026-11-15","aransemen","1bY_255LnscaN-m9y5ra5YL4zX2iZcE6Y",""],
+["9I","KEILLEN PRAJUNIAR",97,"2026-11-15","aransemen","1D12NdpHbdzuEumY9LViIBiH71RNSnUKE",""],
+["9E","ADNIN NOUVRIANA KHOLLIFATUNNISYA",90,"2026-11-15","duet","1D12NdpHbdzuEumY9LViIBiH71RNSnUKE",""],
+["9G","FATHIR RAMADHAN",90,"2026-11-16","duet","1vZtA6WYXFfrqNh0lWKJjsJxhTGDTdZQO",""],
+["9I","ALFAREL WISNU AJI",90,"2026-11-16","duet","1vZtA6WYXFfrqNh0lWKJjsJxhTGDTdZQO",""],
+["9I","NAOVAL SAKA SYAHPUTRA",85,"2026-11-16","solo","1V6RiD-yOMHveD_FcoB2TutFsqPy6FBvC",""]];
+var AL={"9B|RAMADHANI DERMAWAN":["2026-07-27","2026-09-25","2026-09-27"],
+"9C|MUHAMMAD FAUZI UBAIDILLAH":["2026-08-03"],"9C|MUHAMMAD FIQIH AL IHSAN":["2026-08-24"],
+"9C|RAFFI FATHURRAHMAN":["2026-08-31"],"9C|RIDHO PRIYANSYAH":["2026-09-28","2026-11-12"],
+"9D|ANDREW JAMES PUTRA":["2026-11-17"],"9H|MUHAMMAD ZIDAN APRIYANA":["2026-11-09"]};
+var KF={"9B|ZORYA ZOLTAN AZARA":"L","9C|CHACHA RAMADHANI APKHINURULLAH":"P","9C|DINANSYAH ZOLLA ARUEL":"P","9D|SYIFA AMULIA ADZAN":"L","9E|ADNIN NOUVRIANA KHOLLIFATUNNISYA":"P","9J|ANIF NAFISAH":"P"};
+</script>
+<script>
+(function(){
+"use strict";
+var KELAS=["9A","9B","9C","9D","9E","9F","9G","9H","9I","9J"];
+var KOM=[{k:"s1",n:"Sumatif 1",s:"S1",c:"#22d3ee",l:"bernyanyi dan mengaransemen vokal secara unisono maupun berharmoni"},
+{k:"s2",n:"Sumatif 2",s:"S2",c:"#a78bfa",l:"menganalisis unsur, bentuk, dan makna karya musik secara kritis"},
+{k:"asts",n:"ASTS",s:"ASTS",c:"#fbbf24",l:"menerapkan teknik vokal, kesehatan suara, dan kreasi musik sederhana"},
+{k:"asas",n:"ASAS Praktik",s:"ASAS",c:"#34d399",l:"menampilkan praktik bernyanyi atau aransemen vokal secara mandiri dan kolaboratif"}];
+var IDX={s1:0,s2:1,asts:2,asas:3};
+var TUGAS={solo:"Bernyanyi Tunggal / Solo",duet:"Duet atau Trio dengan Harmoni",aransemen:"Aransemen Vokal Sederhana"};
+function nn(x){return (x==="-"||x===""||x===undefined)?null:parseInt(x,10);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var SISWA=[],MAP={},no=0;
+KELAS.forEach(function(kl){R[kl].split(";;").forEach(function(b){var p=b.split("|");no++;
+var s={key:kl+"|"+p[0],no:no,nama:p[0],lp:p[1],kelas:kl,dasar:[nn(p[2]),nn(p[3]),nn(p[4]),null]};
+SISWA.push(s);MAP[s.key]=s;});});
+var MASUK=[];
+S2.forEach(function(r,i){MASUK.push({id:"s2-"+i,kom:"s2",key:r[0]+"|"+r[1],nilai:r[2],tgl:"2026-11-16",tugas:"",fid:"",grp:""});});
+AS.forEach(function(r,i){MASUK.push({id:"asas-"+i,kom:"asas",key:r[0]+"|"+r[1],nilai:r[2],tgl:r[3],tugas:r[4],fid:r[5],grp:r[6]});});
+MASUK.forEach(function(m){m.s=MAP[m.key];m.lama=m.s?m.s.dasar[IDX[m.kom]]:null;m.jenis=(m.lama===m.nilai)?"sama":"baru";});
+var KN="sb-rapor-nilai",KV="sb-praktik-video",KC="sb-sinkron-cfg";
+function baca(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function tulis(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var S={nilai:baca(KN,{}),video:baca(KV,{}),
+cfg:baca(KC,{b:[20,20,30,30],kktp:75,des:false,baru:true,sama:false,ak:"#06b6d4",sk:1}),
+pilih:{},aktif:MASUK[0].key,tab:"pratinjau",q:"",fk:"semua",fm:"semua",fj:"semua",urut:"delta",undo:null,prev:null};
+MASUK.forEach(function(m){if(m.jenis==="baru")S.pilih[m.id]=true;});
+function basis(k){var s=MAP[k];var v=S.nilai[k];return v?v.slice():s.dasar.slice();}
+function usul(){var u={};SISWA.forEach(function(s){u[s.key]=basis(s.key);});
+MASUK.forEach(function(m){if(S.pilih[m.id]&&u[m.key])u[m.key][IDX[m.kom]]=m.nilai;});return u;}
+function hitung(n,b){var t=0,w=0;for(var i=0;i<4;i++){if(n[i]!==null&&n[i]!==undefined){t+=n[i]*b[i];w+=b[i];}}
+return w?Math.round(t/w*10)/10:null;}
+function fmt(v){return v===null?"—":(S.cfg.des?v.toFixed(1):String(Math.round(v)));}
+function pred(v){return v===null?"-":v>=90?"A":v>=80?"B":v>=70?"C":"D";}
+function mutu(v){return v>=90?"sangat baik":v>=80?"baik":v>=70?"cukup":"perlu bimbingan";}
+function desk(n){var ada=[];KOM.forEach(function(k,i){if(n[i]!==null)ada.push({i:i,v:n[i],k:k});});
+if(!ada.length)return "Belum ada data penilaian yang dapat dijadikan dasar deskripsi capaian.";
+ada.sort(function(a,b){return b.v-a.v;});var a=ada[0],b=ada[ada.length-1];
+var t="Menunjukkan penguasaan "+mutu(a.v)+" dalam "+a.k.l+".";
+if(b.i!==a.i)t+=n[b.i]<80?" Masih memerlukan pendampingan dalam "+b.k.l+".":" Kemampuan "+b.k.l+" juga sudah "+mutu(b.v)+".";
+var ks=[];KOM.forEach(function(k,i){if(n[i]===null)ks.push(k.n);});
+if(ks.length)t+=" Catatan: komponen "+ks.join(", ")+" belum tersedia.";return t;}
+function baris(){var u=usul(),out=[];
+MASUK.forEach(function(m){if(!m.s)return;
+if(S.cfg.baru&&m.jenis!=="baru"&&!S.cfg.sama)return;
+if(!S.cfg.baru&&!S.cfg.sama&&m.jenis==="sama")return;
+if(S.fk!=="semua"&&m.s.kelas!==S.fk)return;
+if(S.fm!=="semua"&&m.kom!==S.fm)return;
+if(S.fj!=="semua"&&m.jenis!==S.fj)return;
+if(S.q&&(m.s.nama+" "+m.s.kelas).toLowerCase().indexOf(S.q.toLowerCase())<0)return;
+var a=hitung(basis(m.key),S.cfg.b),c=hitung(u[m.key],S.cfg.b);
+out.push({m:m,a:a,c:c,d:(a!==null&&c!==null)?Math.round((c-a)*10)/10:null});});
+out.sort(function(x,y){if(S.urut==="delta")return (y.d||0)-(x.d||0);
+if(S.urut==="nama")return x.m.s.nama<y.m.s.nama?-1:1;
+if(S.urut==="kelas")return x.m.s.kelas<y.m.s.kelas?-1:x.m.s.kelas>y.m.s.kelas?1:(x.m.s.nama<y.m.s.nama?-1:1);
+return (y.c||0)-(x.c||0);});return out;}
+function stat(u){var pilih=0,lengkap=0,tuntas=0,naik=0,turun=0,sum=0,n=0;
+MASUK.forEach(function(m){if(S.pilih[m.id])pilih++;});
+SISWA.forEach(function(s){var v=u[s.key],ada=0;for(var i=0;i<4;i++)if(v[i]!==null)ada++;
+if(ada===4)lengkap++;var a=hitung(v,S.cfg.b);
+if(a!==null){sum+=a;n++;if(a>=S.cfg.kktp)tuntas++;}
+var b=hitung(basis(s.key),S.cfg.b);
+if(a!==null&&b!==null){if(a>b)naik++;else if(a<b)turun++;}});
+return {pilih:pilih,lengkap:lengkap,tuntas:tuntas,naik:naik,turun:turun,rata:n?Math.round(sum/n*10)/10:null};}
+function anomali(u){var g={konf:[],alpha:[],kosong:[],kurang:[],turun:[]};
+Object.keys(KF).forEach(function(k){if(MAP[k])g.konf.push({k:k,v:KF[k]});});
+Object.keys(AL).forEach(function(k){if(MAP[k])g.alpha.push({k:k,v:AL[k]});});
+SISWA.forEach(function(s){var v=u[s.key],ada=0,ks=[];
+for(var i=0;i<4;i++){if(v[i]!==null)ada++;else ks.push(KOM[i].s);}
+if(!ada)g.kosong.push(s);else if(ada<4)g.kurang.push({s:s,ks:ks});
+var a=hitung(v,S.cfg.b),b=hitung(basis(s.key),S.cfg.b);
+if(a!==null&&b!==null&&a<b)g.turun.push({s:s,a:b,b:a});});
+g.turun.sort(function(x,y){return (x.b-x.a)-(y.b-y.a);});return g;}
+var app=document.getElementById("app"),toast=document.getElementById("toast"),tt=null;
+function pesan(t,undo){toast.innerHTML='<span>'+esc(t)+'</span>'+(undo?'<button class="pri" data-act="batal">Batalkan</button>':'');
+toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on");},6000);}
+function salin(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){pesan("Disalin ke papan klip.");},function(){unduhTxt(t,"sinkron.tsv");});}
+else unduhTxt(t,"sinkron.tsv");}
+function unduhTxt(t,nama){var b=new Blob(["\ufeff"+t],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");
+a.href=URL.createObjectURL(b);a.download=nama;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1500);pesan("Berkas "+nama+" diunduh.");}
+function tsv(u){var t="NAMA SISWA\tL/P\tKELAS\tsumatif1\tsumatif2\tASTS\tASAS Praktik\n";
+SISWA.forEach(function(s){var v=u[s.key];t+=[s.nama,s.lp,s.kelas,v[0]===null?"":v[0],v[1]===null?"":v[1],v[2]===null?"":v[2],v[3]===null?"":v[3]].join("\t")+"\n";});return t;}
+function terapkan(){var ids=Object.keys(S.pilih).filter(function(k){return S.pilih[k];});
+if(!ids.length){pesan("Tidak ada catatan yang dipilih.");return;}
+S.undo={nilai:JSON.parse(JSON.stringify(S.nilai)),video:JSON.parse(JSON.stringify(S.video))};
+var n=0;ids.forEach(function(id){var m=null;MASUK.forEach(function(x){if(x.id===id)m=x;});if(!m||!m.s)return;
+if(!S.nilai[m.key])S.nilai[m.key]=basis(m.key);
+S.nilai[m.key][IDX[m.kom]]=m.nilai;n++;
+if(m.kom==="asas"&&m.fid)S.video[m.key]={fid:m.fid,tugas:m.tugas,tgl:m.tgl,grp:m.grp};});
+tulis(KN,S.nilai);tulis(KV,S.video);
+S.pilih={};MASUK.forEach(function(m){m.lama=S.nilai[m.key]?S.nilai[m.key][IDX[m.kom]]:m.lama;m.jenis=(m.lama===m.nilai)?"sama":"baru";});
+render();pesan(n+" sel nilai diterapkan ke Ruang Rapor.",true);}
+function batal(){if(!S.undo){pesan("Tidak ada yang bisa dibatalkan.");return;}
+S.nilai=S.undo.nilai;S.video=S.undo.video;S.undo=null;tulis(KN,S.nilai);tulis(KV,S.video);
+MASUK.forEach(function(m){m.lama=S.nilai[m.key]?S.nilai[m.key][IDX[m.kom]]:m.s.dasar[IDX[m.kom]];m.jenis=(m.lama===m.nilai)?"sama":"baru";});
+S.pilih={};MASUK.forEach(function(m){if(m.jenis==="baru")S.pilih[m.id]=true;});render();pesan("Penerapan terakhir dibatalkan.");}
+function cetak(u){var w=window.open("","_blank");if(!w){pesan("Popup diblokir browser.");return;}
+var rows="",i=0;SISWA.forEach(function(s){var v=u[s.key],a=hitung(v,S.cfg.b);
+var changed=false;MASUK.forEach(function(m){if(m.key===s.key&&S.pilih[m.id])changed=true;});
+if(!changed)return;i++;
+rows+="<tr><td>"+i+"</td><td>"+esc(s.nama)+"</td><td>"+s.lp+"</td><td>"+s.kelas+"</td>"+
+v.map(function(x){return "<td class=n>"+(x===null?"-":x)+"</td>";}).join("")+
+"<td class=n><b>"+fmt(a)+"</b></td><td>"+pred(a)+"</td><td>"+esc(desk(v))+"</td></tr>";});
+w.document.write('<!doctype html><meta charset="utf-8"><title>Berita Acara Sinkronisasi</title>'+
+'<style>body{font:11px/1.5 Arial;padding:22px;color:#111}h1{font-size:16px;margin:0}'+
+'p{margin:3px 0 12px;color:#555;font-size:11px}table{width:100%;border-collapse:collapse}'+
+'th,td{border:1px solid #999;padding:4px 6px;font-size:10px;vertical-align:top}th{background:#eee}'+
+'.n{text-align:right}.tt{margin-top:34px;display:flex;justify-content:flex-end}'+
+'.tt div{width:230px;text-align:center}.tt span{display:block;height:58px}</style>'+
+'<h1>BERITA ACARA SINKRONISASI NILAI</h1><p>Seni Musik &middot; Kelas IX &middot; Semester Ganjil 2026/2027 &middot; '+
+i+' peserta didik &middot; Bobot '+S.cfg.b.join("/")+' &middot; KKTP '+S.cfg.kktp+' &middot; Dicetak '+new Date().toLocaleString("id-ID")+'</p>'+
+'<table><tr><th>No</th><th>Nama</th><th>L/P</th><th>Kelas</th><th>S1</th><th>S2</th><th>ASTS</th><th>ASAS</th><th>NA</th><th>P</th><th>Deskripsi Capaian</th></tr>'+
+rows+'</table><div class="tt"><div>Guru Mata Pelajaran<span></span><b>____________________</b></div></div>');
+w.document.close();setTimeout(function(){w.print();},400);}
+var skeleton='<header><div><h1>Sinkronisasi Nilai <span class="badge">GANJIL 26/27</span></h1>'+
+'<div class="sub">Seni Musik Kelas IX &middot; 10 rombel &middot; 320 peserta didik &middot; sumber: Quilgo + Drive + Absensi</div></div>'+
+'<div class="row"><button data-act="batal">Batalkan</button><button class="pri" data-act="terapkan">Terapkan Terpilih</button></div></header>'+
+'<div class="kpi" id="kpi"></div><div class="bars" id="bars"></div>'+
+'<div class="grid"><div class="card"><div class="hd"><span>Catatan Masuk</span><span id="cnt" class="sub"></span></div>'+
+'<div class="bd"><div class="filters">'+
+'<input id="q" placeholder="Cari nama atau kelas...">'+
+'<select id="fk"><option value="semua">Semua kelas</option>'+KELAS.map(function(k){return '<option>'+k+'</option>';}).join("")+'</select>'+
+'<select id="fm"><option value="semua">Semua komponen</option>'+KOM.map(function(k){return '<option value="'+k.k+'">'+k.n+'</option>';}).join("")+'</select>'+
+'<select id="fj"><option value="semua">Baru &amp; sama</option><option value="baru">Hanya sel baru</option><option value="sama">Hanya konfirmasi</option></select>'+
+'<select id="urut"><option value="delta">Urut: perubahan</option><option value="nama">Urut: nama</option><option value="kelas">Urut: kelas</option><option value="na">Urut: nilai akhir</option></select>'+
+'</div><div class="row"><button data-act="semua">Pilih semua tampil</button><button data-act="lepas">Lepas semua</button></div></div>'+
+'<div class="list" id="list"></div></div>'+
+'<div class="card"><div class="tabs">'+
+'<button data-act="tab:pratinjau" class="on">Pratinjau Rapor</button>'+
+'<button data-act="tab:audit">Audit Data</button>'+
+'<button data-act="tab:video">Bukti Video</button></div><div class="body" id="body"></div></div>'+
+'<div class="card"><div class="hd">Panel Kendali</div><div class="bd" id="rail"></div></div></div>'+
+'<footer><span id="foot"></span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> terapkan &middot; <kbd>Ctrl</kbd>+<kbd>Z</kbd> batalkan &middot; <kbd>&uarr;</kbd><kbd>&darr;</kbd> pindah siswa</span></footer>';
+app.innerHTML=skeleton;
+var $=function(id){return document.getElementById(id);};
+function railHTML(){var h='<div class="sec"><h3>Bobot Komponen</h3>';
+KOM.forEach(function(k,i){h+='<div class="ctl"><label><span>'+k.n+'</span><b id="wv'+i+'">'+S.cfg.b[i]+'%</b></label>'+
+'<input type="range" min="0" max="60" step="5" value="'+S.cfg.b[i]+'" data-in="b'+i+'"></div>';});
+h+='<div class="sub" id="wsum"></div><div class="row" style="margin-top:7px"><button data-act="reset-bobot">Reset 20/20/30/30</button></div></div>'+
+'<div class="sec"><h3>Kriteria Ketuntasan</h3><div class="row"><button data-act="kktp:-5">&minus;5</button>'+
+'<b style="flex:1;text-align:center;font-size:1.3em" id="kkv">'+S.cfg.kktp+'</b><button data-act="kktp:5">+5</button></div></div>'+
+'<div class="sec"><h3>Tampilan</h3>'+
+'<label class="tg"><input type="checkbox" data-in="baru"'+(S.cfg.baru?" checked":"")+'> Hanya tampilkan sel baru</label>'+
+'<label class="tg"><input type="checkbox" data-in="sama"'+(S.cfg.sama?" checked":"")+'> Sertakan konfirmasi nilai sama</label>'+
+'<label class="tg"><input type="checkbox" data-in="des"'+(S.cfg.des?" checked":"")+'> Nilai akhir satu desimal</label>'+
+'<div class="ctl" style="margin-top:9px"><label><span>Skala antarmuka</span><b id="skv">'+Math.round(S.cfg.sk*100)+'%</b></label>'+
+'<input type="range" min="85" max="130" step="5" value="'+Math.round(S.cfg.sk*100)+'" data-in="sk"></div>'+
+'<div class="ctl"><label><span>Warna aksen</span></label><input type="color" value="'+S.cfg.ak+'" data-in="ak">'+
+'<div class="sw">'+["#06b6d4","#34d399","#a78bfa","#fbbf24","#fb7185","#60a5fa"].map(function(c){
+return '<i data-act="sw:'+c+'" style="background:'+c+'" class="'+(S.cfg.ak===c?"on":"")+'"></i>';}).join("")+'</div></div></div>'+
+'<div class="sec"><h3>Ekspor &amp; Arsip</h3><div class="row">'+
+'<button data-act="salin">Salin TSV</button><button data-act="unduh">Unduh TSV</button>'+
+'<button data-act="cetak">Cetak Berita Acara</button><button class="dgr" data-act="reset-cfg">Reset Pengaturan</button></div>'+
+'<div class="sub" style="margin-top:8px">TSV memuat 320 baris siap tempel ke sheet Gabungan_Ganjil.</div></div>';
+return h;}
+$("rail").innerHTML=railHTML();
+function render(){var u=usul(),rows=baris(),st=stat(u),an=anomali(u);
+document.documentElement.style.setProperty("--ak",S.cfg.ak);
+document.documentElement.style.setProperty("--sk",S.cfg.sk);
+$("kpi").innerHTML=[["Catatan masuk",MASUK.length,"44 Sumatif 2 + 20 ASAS"],["Sel baru",MASUK.filter(function(m){return m.jenis==="baru";}).length,"9 lainnya konfirmasi"],
+["Dipilih",st.pilih,"siap diterapkan"],["NA naik / turun",st.naik+" / "+st.turun,"bobot aktif"],["Rata-rata NA",fmt(st.rata),"320 peserta didik"]]
+.map(function(t){return '<div class="tile"><span>'+t[0]+'</span><b>'+t[1]+'</b><span style="text-transform:none;letter-spacing:0">'+t[2]+'</span></div>';}).join("");
+$("bars").innerHTML=KOM.map(function(k,i){var isi=0;SISWA.forEach(function(s){if(u[s.key][i]!==null)isi++;});
+var p=Math.round(isi/320*100);return '<div class="bar"><span>'+k.n+'</span><div class="track"><div class="fill" style="width:'+p+'%;background:'+k.c+'"></div></div>'+
+'<span class="sub">'+isi+'/320 &middot; '+p+'%</span></div>';}).join("")+
+'<div class="sub" style="margin-top:6px">'+st.lengkap+' siswa lengkap empat komponen &middot; '+st.tuntas+' tuntas KKTP '+S.cfg.kktp+'</div>';
+$("cnt").textContent=rows.length+" baris";
+$("list").innerHTML=rows.length?rows.map(function(r){var m=r.m,s=m.s,kk=null;
+KOM.forEach(function(k){if(k.k===m.kom)kk=k;});
+var d=r.d,cls=d===null?"fl":d>0?"up":d<0?"dn":"fl",dt=d===null?"—":(d>0?"+":"")+d;
+return '<div class="item'+(S.aktif===s.key?" on":"")+'" data-act="aktif:'+esc(s.key)+'">'+
+'<input type="checkbox" data-act="pilih:'+m.id+'"'+(S.pilih[m.id]?" checked":"")+'>'+
+'<div><div class="nm">'+esc(s.nama)+'</div><div class="mt">'+s.kelas+' &middot; '+s.lp+' &middot; '+
+'<span class="tag '+(" "+(m.jenis==="baru"?"b":"s"))+'">'+kk.s+'</span>'+
+(m.lama===null?"kosong":m.lama)+' &rarr; <b>'+m.nilai+'</b>'+
+(m.tugas?' &middot; '+TUGAS[m.tugas]:"")+'</div></div>'+
+'<div class="na">'+fmt(r.a)+' &rarr; <b>'+fmt(r.c)+'</b><div class="dl '+cls+'">'+dt+'</div></div></div>';}).join("")
+:'<div class="bd sub">Tidak ada catatan yang cocok dengan saringan.</div>';
+$("foot").textContent="Sumber: "+MASUK.length+" catatan &middot; "+st.pilih+" dipilih &middot; "+
+an.konf.length+" konflik L/P &middot; "+an.alpha.length+" alpha &middot; "+an.kosong.length+" tanpa nilai &middot; "+
+(Object.keys(S.nilai).length)+" siswa sudah tersimpan di Ruang Rapor";
+$("foot").innerHTML=$("foot").textContent;
+KOM.forEach(function(k,i){var e=$("wv"+i);if(e)e.textContent=S.cfg.b[i]+"%";});
+var tot=S.cfg.b.reduce(function(a,b){return a+b;},0);
+$("wsum").innerHTML="Total bobot <b>"+tot+"%</b>"+(tot===100?"":" &middot; dinormalisasi otomatis saat menghitung NA");
+$("kkv").textContent=S.cfg.kktp;$("skv").textContent=Math.round(S.cfg.sk*100)+"%";
+var tabs=app.querySelectorAll(".tabs button");
+for(var i=0;i<tabs.length;i++)tabs[i].className=(tabs[i].getAttribute("data-act")==="tab:"+S.tab)?"on":"";
+$("body").innerHTML=S.tab==="pratinjau"?pratinjau(u):S.tab==="audit"?audit(an,u):video(u);}
+function pratinjau(u){var s=MAP[S.aktif];if(!s)return '<div class="sub">Pilih siswa di daftar kiri.</div>';
+var v=u[s.key],b=basis(s.key),na=hitung(v,S.cfg.b),nb=hitung(b,S.cfg.b);
+var h='<div class="sec"><div class="row" style="justify-content:space-between;align-items:flex-start">'+
+'<div><h2 style="font-size:1.15em">'+esc(s.nama)+'</h2><div class="sub">No. absen '+s.no+' &middot; Kelas '+s.kelas+' &middot; '+
+(s.lp==="L"?"Laki-laki":"Perempuan")+(KF[s.key]?' &middot; <span style="color:var(--wa)">absensi mencatat '+KF[s.key]+'</span>':'')+'</div></div>'+
+'<div style="text-align:right"><div class="big" style="color:'+(na!==null&&na>=S.cfg.kktp?"var(--ok)":"var(--wa)")+'">'+fmt(na)+'</div>'+
+'<div class="sub">Predikat '+pred(na)+' &middot; '+(na===null?"belum terhitung":na>=S.cfg.kktp?"Tuntas":"Belum tuntas")+'</div></div></div></div>';
+if(nb!==null&&na!==null&&na!==nb)h+='<div class="note">Nilai akhir berubah dari <b>'+fmt(nb)+'</b> menjadi <b>'+fmt(na)+'</b> setelah sinkronisasi terpilih.</div>';
+h+='<div class="sec"><h3>Rincian Komponen</h3><table><tr><th>Komponen</th><th>Bobot</th><th class="n">Sebelum</th><th class="n">Sesudah</th><th>Status</th></tr>';
+KOM.forEach(function(k,i){var ch=v[i]!==b[i];
+h+='<tr><td><span style="color:'+k.c+'">&#9679;</span> '+k.n+'</td><td>'+S.cfg.b[i]+'%</td>'+
+'<td class="n">'+(b[i]===null?"—":b[i])+'</td><td class="n"><b>'+(v[i]===null?"—":v[i])+'</b></td>'+
+'<td>'+(ch?'<span class="tag b">baru</span>':v[i]===null?'<span class="tag">kosong</span>':'<span class="tag s">tetap</span>')+'</td></tr>';});
+h+='</table></div><div class="sec"><h3>Deskripsi Capaian (otomatis)</h3><div class="desc">'+esc(desk(v))+'</div>'+
+'<div class="row" style="margin-top:8px"><button data-act="salin-desc">Salin deskripsi</button></div></div>';
+var rel=MASUK.filter(function(m){return m.key===s.key;});
+if(rel.length){h+='<div class="sec"><h3>Catatan Masuk untuk Siswa Ini</h3>';
+rel.forEach(function(m){h+='<span class="pill">'+KOM[IDX[m.kom]].s+' &middot; '+m.nilai+' &middot; '+m.tgl+' &middot; '+
+(m.jenis==="baru"?"sel baru":"konfirmasi")+'</span>';});h+='</div>';}
+if(AL[s.key])h+='<div class="note">Riwayat alpha: '+AL[s.key].join(", ")+'. Pertimbangkan before menuntaskan nilai praktik.</div>';
+return h;}
+function audit(an,u){var h='<div class="note">Audit ini tidak mengubah nilai. Gunanya memastikan tidak ada siswa yang hilang atau salah identitas sebelum rapor dicetak.</div>';
+h+='<div class="sec"><h3>Konflik jenis kelamin ('+an.konf.length+')</h3><table><tr><th>Nama</th><th>Kelas</th><th>Roster</th><th>Absensi</th></tr>';
+an.konf.forEach(function(x){var s=MAP[x.k];h+='<tr><td>'+esc(s.nama)+'</td><td>'+s.kelas+'</td><td>'+s.lp+'</td><td style="color:var(--wa)">'+x.v+'</td></tr>';});
+h+='</table></div><div class="sec"><h3>Riwayat alpha ('+an.alpha.length+')</h3><table><tr><th>Nama</th><th>Kelas</th><th>Tanggal</th><th>Frekuensi</th></tr>';
+an.alpha.forEach(function(x){var s=MAP[x.k];h+='<tr><td>'+esc(s.nama)+'</td><td>'+s.kelas+'</td><td>'+x.v.join(", ")+'</td><td class="n">'+x.v.length+'</td></tr>';});
+h+='</table></div><div class="sec"><h3>Tanpa nilai apa pun ('+an.kosong.length+')</h3>';
+an.kosong.forEach(function(s){h+='<span class="pill" style="border-color:var(--er);color:#ffc9d4">'+esc(s.nama)+' &middot; '+s.kelas+'</span>';});
+h+='</div><div class="sec"><h3>Nilai akhir menurun ('+an.turun.length+')</h3><table><tr><th>Nama</th><th>Kelas</th><th class="n">Sebelum</th><th class="n">Sesudah</th><th class="n">Selisih</th></tr>';
+an.turun.slice(0,25).forEach(function(x){h+='<tr><td>'+esc(x.s.nama)+'</td><td>'+x.s.kelas+'</td><td class="n">'+fmt(x.a)+'</td><td class="n">'+fmt(x.b)+'</td><td class="n" style="color:var(--er)">'+(Math.round((x.b-x.a)*10)/10)+'</td></tr>';});
+h+='</table><div class="sub" style="margin-top:6px">Penurunan wajar terjadi bila komponen baru bernilai lebih rendah dari rata-rata komponen yang sudah ada.</div></div>';
+h+='<div class="sec"><h3>Komponen belum lengkap ('+an.kurang.length+')</h3><table><tr><th>Nama</th><th>Kelas</th><th>Belum ada</th></tr>';
+an.kurang.slice(0,40).forEach(function(x){h+='<tr><td>'+esc(x.s.nama)+'</td><td>'+x.s.kelas+'</td><td>'+x.ks.join(", ")+'</td></tr>';});
+h+='</table></div>';return h;}
+function video(u){var rel=MASUK.filter(function(m){return m.kom==="asas";});
+var s=MAP[S.aktif],cur=null;rel.forEach(function(m){if(m.key===S.aktif)cur=m;});
+if(!cur)cur=rel[0];
+var h='<div class="note">'+rel.length+' unggahan praktik terverifikasi dari Google Drive. Satu berkas dapat dipakai bersama oleh anggota kelompok.</div>';
+h+='<div class="sec"><h3>Pratinjau</h3><div class="sub" style="margin-bottom:7px">'+esc(MAP[cur.key].nama)+' &middot; '+
+MAP[cur.key].kelas+' &middot; '+TUGAS[cur.tugas]+' &middot; nilai '+cur.nilai+'</div>';
+if(S.prev===cur.fid)h+='<iframe src="https://drive.google.com/file/d/'+cur.fid+'/preview" allow="autoplay"></iframe>';
+else h+='<div class="row"><button class="pri" data-act="prev:'+cur.fid+'">Muat pemutar video</button>'+
+'<a href="https://drive.google.com/file/d/'+cur.fid+'/view" target="_blank" rel="noopener">Buka di Drive</a></div>';
+if(cur.grp)h+='<div class="desc" style="margin-top:9px"><b>Anggota kelompok:</b> '+esc(cur.grp)+'</div>';
+h+='</div><div class="sec"><h3>Semua Unggahan</h3><table><tr><th>Nama</th><th>Kelas</th><th>Jenis Tugas</th><th class="n">Nilai</th><th>Tanggal</th><th></th></tr>';
+rel.forEach(function(m){var t=MAP[m.key];
+h+='<tr><td>'+esc(t.nama)+'</td><td>'+t.kelas+'</td><td>'+TUGAS[m.tugas]+'</td><td class="n">'+m.nilai+'</td><td>'+m.tgl+'</td>'+
+'<td><button data-act="aktif:'+esc(m.key)+'">Lihat</button></td></tr>';});
+h+='</table></div>';return h;}
+app.addEventListener("click",function(e){var t=e.target.closest("[data-act]");if(!t)return;
+var a=t.getAttribute("data-act"),p=a.split(":"),k=p[0],v=p.slice(1).join(":");
+if(k==="pilih"){e.stopPropagation();S.pilih[v]=t.checked;render();return;}
+if(k==="aktif"){S.aktif=v;render();return;}
+if(k==="tab"){S.tab=v;render();return;}
+if(k==="prev"){S.prev=v;render();return;}
+if(k==="sw"){S.cfg.ak=v;tulis(KC,S.cfg);$("rail").innerHTML=railHTML();render();return;}
+if(k==="kktp"){S.cfg.kktp=Math.max(50,Math.min(95,S.cfg.kktp+parseInt(v,10)));tulis(KC,S.cfg);render();return;}
+if(a==="terapkan"){terapkan();return;}
+if(a==="batal"){batal();return;}
+if(a==="semua"){baris().forEach(function(r){S.pilih[r.m.id]=true;});render();return;}
+if(a==="lepas"){S.pilih={};render();return;}
+if(a==="reset-bobot"){S.cfg.b=[20,20,30,30];tulis(KC,S.cfg);$("rail").innerHTML=railHTML();render();return;}
+if(a==="reset-cfg"){S.cfg={b:[20,20,30,30],kktp:75,des:false,baru:true,sama:false,ak:"#06b6d4",sk:1};
+tulis(KC,S.cfg);$("rail").innerHTML=railHTML();bindRail();render();pesan("Pengaturan dikembalikan ke bawaan.");return;}
+if(a==="salin"){salin(tsv(usul()));return;}
+if(a==="unduh"){unduhTxt(tsv(usul()),"sinkron-gabungan-ganjil.tsv");return;}
+if(a==="cetak"){cetak(usul());return;}
+if(a==="salin-desc"){var s=MAP[S.aktif];if(s)salin(desk(usul()[s.key]));return;}});
+function bindRail(){var r=$("rail");
+r.addEventListener("input",function(e){var i=e.target.getAttribute("data-in");if(!i)return;
+if(i.charAt(0)==="b"){S.cfg.b[parseInt(i.slice(1),10)]=parseInt(e.target.value,10);}
+else if(i==="sk"){S.cfg.sk=parseInt(e.target.value,10)/100;}
+else if(i==="ak"){S.cfg.ak=e.target.value;}
+tulis(KC,S.cfg);render();});
+r.addEventListener("change",function(e){var i=e.target.getAttribute("data-in");if(!i)return;
+if(i==="baru"||i==="sama"||i==="des"){S.cfg[i]=e.target.checked;tulis(KC,S.cfg);render();}});}
+bindRail();
+$("q").addEventListener("input",function(e){S.q=e.target.value;render();});
+["fk","fm","fj","urut"].forEach(function(id){$(id).addEventListener("change",function(e){S[id]=e.target.value;render();});});
+document.addEventListener("keydown",function(e){
+if(e.ctrlKey&&e.key==="Enter"){e.preventDefault();terapkan();return;}
+if(e.ctrlKey&&(e.key==="z"||e.key==="Z")){e.preventDefault();batal();return;}
+if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+if(e.key==="ArrowDown"||e.key==="ArrowUp"){var rows=baris();if(!rows.length)return;
+var i=-1;rows.forEach(function(r,j){if(r.m.key===S.aktif)i=j;});
+i=e.key==="ArrowDown"?Math.min(rows.length-1,i+1):Math.max(0,i-1);
+S.aktif=rows[i].m.key;render();e.preventDefault();}});
+render();
+})();
+</script></body></html>

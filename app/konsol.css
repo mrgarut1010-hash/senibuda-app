@@ -1,0 +1,64 @@
+/* ═══ Konsol Konservatori — lapisan kendali presensi & kualitas data ═══ */
+
+.sb2-ptm-matriks { display: grid; gap: 6px; }
+.sb2-ptm-baris {
+  display: grid; grid-template-columns: 34px 1fr 62px 26px; gap: 7px; align-items: center;
+  padding: 5px 7px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--garis);
+  transition: border-color var(--transisi), background var(--transisi);
+}
+.sb2-ptm-baris[data-aktif="1"] { border-color: var(--kuning-tembaga); background: color-mix(in srgb, var(--kuning-tembaga) 12%, var(--surface-2)); }
+.sb2-ptm-baris[data-rendah="1"] { border-color: color-mix(in srgb, var(--bahaya) 55%, var(--garis)); }
+.sb2-ptm-kode { font-family: var(--font-angka); font-weight: 800; font-size: 12px; }
+.sb2-ptm-deteksi { font-size: 10.5px; color: var(--teks-3); font-family: var(--font-angka); }
+.sb2-ptm-deteksi b { color: var(--teks-2); }
+.sb2-ptm-input { font-family: var(--font-angka); text-align: center; padding: 4px 3px; font-size: 12.5px; font-weight: 700; }
+.sb2-ptm-reset {
+  width: 24px; height: 24px; border-radius: 6px; cursor: pointer; line-height: 1;
+  border: 1px solid var(--garis-kuat); background: var(--surface-3); color: var(--teks-3);
+  display: grid; place-items: center; transition: all var(--transisi);
+}
+.sb2-ptm-reset:hover { color: var(--kuning-tembaga); border-color: var(--kuning-tembaga); transform: rotate(-45deg); }
+
+.sb2-kualitas { display: grid; gap: 7px; }
+.sb2-kualitas-item {
+  display: flex; gap: 9px; align-items: flex-start; padding: 8px 10px; border-radius: 9px;
+  font-size: 11.5px; line-height: 1.45; border: 1px solid;
+}
+.sb2-kualitas-item[data-nada="bahaya"] { border-color: color-mix(in srgb, var(--bahaya) 60%, transparent); background: color-mix(in srgb, var(--bahaya) 12%, transparent); color: var(--d-teks); }
+.sb2-kualitas-item[data-nada="waspada"] { border-color: color-mix(in srgb, var(--waspada) 60%, transparent); background: color-mix(in srgb, var(--waspada) 12%, transparent); color: var(--c-teks); }
+.sb2-kualitas-item[data-nada="baik"] { border-color: color-mix(in srgb, var(--sukses) 55%, transparent); background: color-mix(in srgb, var(--sukses) 12%, transparent); color: var(--a-teks); }
+.sb2-kualitas-item b { font-family: var(--font-angka); }
+.sb2-kualitas-ikon { flex: none; font-weight: 900; font-size: 13px; line-height: 1.2; }
+
+.sb2-hadir-sel { display: flex; align-items: center; gap: 4px; justify-content: center; }
+.sb2-hadir-sel input { width: 48px; }
+.sb2-hadir-ptm { font-family: var(--font-angka); font-size: 10.5px; color: var(--teks-3); white-space: nowrap; }
+.sb2-titik {
+  width: 7px; height: 7px; border-radius: 99px; flex: none;
+  background: var(--waspada); box-shadow: 0 0 0 3px color-mix(in srgb, var(--waspada) 22%, transparent);
+}
+.sb2-nipres { font-family: var(--font-angka); font-weight: 700; }
+.sb2-nipres[data-nada="penuh"] { color: var(--a-teks); }
+.sb2-nipres[data-nada="sedang"] { color: var(--c-teks); }
+.sb2-nipres[data-nada="kurang"] { color: var(--d-teks); }
+
+.sb2-pita {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 9px 13px; border-radius: 11px; margin-bottom: 12px; font-size: 12px;
+  border: 1px solid var(--garis-kuat); background: var(--surface);
+  box-shadow: var(--bayang-dalam);
+}
+.sb2-pita-kode { font-family: var(--font-angka); font-size: 11px; padding: 2px 7px; border-radius: 99px; background: var(--surface-3); color: var(--teks-2); }
+.sb2-pita-kode[data-nada="ok"] { background: color-mix(in srgb, var(--sukses) 22%, transparent); color: var(--a-teks); }
+.sb2-pita-kode[data-nada="warn"] { background: color-mix(in srgb, var(--waspada) 22%, transparent); color: var(--c-teks); }
+
+.sb2-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)); gap: 5px; }
+.sb2-mini {
+  padding: 6px 4px; border-radius: 8px; text-align: center; background: var(--surface-2);
+  border: 1px solid var(--garis);
+}
+.sb2-mini-n { font-family: var(--font-angka); font-size: 14px; font-weight: 800; line-height: 1.1; }
+.sb2-mini-l { font-size: 9.5px; color: var(--teks-3); letter-spacing: .4px; text-transform: uppercase; }
+
+.sb2-selisih { font-size: 10px; font-family: var(--font-angka); color: var(--teks-3); }
+.sb2-selisih[data-naik="1"] { color: var(--c-teks); }

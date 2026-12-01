@@ -1,0 +1,18 @@
+{
+  "name": "Konsol Konservatori",
+  "short_name": "Seni Musik",
+  "description": "Sistem nilai, absensi, dan perangkat ajar Seni Musik Kelas IX SMPN Unggulan Sindang.",
+  "start_url": "/sinkron",
+  "display": "standalone",
+  "background_color": "#120b26",
+  "theme_color": "#e63946",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+﻿node_modules/
+.next/
+.env
+.env.local
+.vercel/
+credentials/
+*service-account*.json
+*.log
+.DS_Store
+Thumbs.db
+*.ps1
+package-lock.json
