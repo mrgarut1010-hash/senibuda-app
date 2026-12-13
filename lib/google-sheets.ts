@@ -1,7 +1,7 @@
 import { google } from 'googleapis';
 
 // ===== KONFIGURASI =====
-const SPREADSHEET_ID = '1vjyYUugMYZUImf0VVTl4GWyZCobqtd8wcLn0XQtIJWc';
+export const SPREADSHEET_ID = '1vjyYUugMYZUImf0VVTl4GWyZCobqtd8wcLn0XQtIJWc';
 const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
 const LOG_SHEET = 'Log_Audit';
 
@@ -26,7 +26,7 @@ async function getAuth() {
   return cachedAuth;
 }
 
-async function getSheets() {
+export async function getSheets() {
   const auth = await getAuth();
   return google.sheets({ version: 'v4', auth });
 }
@@ -65,7 +65,6 @@ export async function bacaFormula(sheetName: string, range: string): Promise<any
   );
 }
 
-// Alias untuk kompatibilitas kode lama
 export const getFormula = bacaFormula;
 
 // ===== TULIS =====
