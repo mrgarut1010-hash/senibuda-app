@@ -94,9 +94,11 @@ export async function tambahBaris(sheetName: string, values: any[]) {
 }
 
 // ===== LOG =====
-export async function catatLog(action: string, detail: string) {
+export async function catatLog(...args: any[]) {
   const waktu = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
   try {
+    const action = args[0] ?? '';
+    const detail = args.slice(1).map((a: any) => String(a ?? '')).join(' | ');
     await tambahBaris(LOG_SHEET, [waktu, action, detail]);
   } catch (e) {
     console.warn('Gagal menulis log:', (e as Error).message);
