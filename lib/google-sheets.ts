@@ -22,7 +22,9 @@ function getCredentials(): any {
 async function getAuth() {
   if (cachedAuth) return cachedAuth;
   const credentials = getCredentials();
-  cachedAuth = new google.auth.GoogleAuth({ credentials, scopes: SCOPES });
+  const authClient = new google.auth.GoogleAuth();
+    authClient.fromJSON(credentials);
+    cachedAuth = authClient;
   return cachedAuth;
 }
 
